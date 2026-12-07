@@ -9,7 +9,8 @@
         "gadget": {
           "disk_name": {
             "linux": "mmcblk0",
-            "macos": "mmcblk0 Media"
+            "macos": "mmcblk0 Media",
+            "windows": "mmcblk0"
           },
           "size_max": 32000000000,
           "size_min": 29000000000,
@@ -17,7 +18,10 @@
             "pid": "0x0104",
             "vid": "0x0a5c"
           },
-          "usb_product": "Raspberry Pi multi_function USB"
+          "usb_product": "Raspberry Pi multi_function USB",
+          "usb_product_also": [
+            "Raspberry Pi multi-function USB device"
+          ]
         },
         "gadget_wait_s": 90,
         "rpiboot_limit_s": 90
@@ -50,9 +54,9 @@
       },
       "media": "emmc",
       "os_status": {
-        "linux": "not_released",
+        "linux": "released",
         "macos": "released",
-        "windows": "not_released"
+        "windows": "released"
       },
       "placeholder": "reterminal",
       "status": "released",
@@ -201,5 +205,5 @@
     }
   },
   "schema": 1,
-  "serial": 6
+  "serial": 7
 }
