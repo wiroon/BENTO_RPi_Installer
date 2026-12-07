@@ -1,0 +1,205 @@
+{
+  "devices": [
+    {
+      "detect": {
+        "boot_usb": {
+          "pid": "0x2711",
+          "vid": "0x0a5c"
+        },
+        "gadget": {
+          "disk_name": {
+            "linux": "mmcblk0",
+            "macos": "mmcblk0 Media"
+          },
+          "size_max": 32000000000,
+          "size_min": 29000000000,
+          "usb": {
+            "pid": "0x0104",
+            "vid": "0x0a5c"
+          },
+          "usb_product": "Raspberry Pi multi_function USB"
+        },
+        "gadget_wait_s": 90,
+        "rpiboot_limit_s": 90
+      },
+      "flow": "usb_gadget",
+      "id": "reterminal",
+      "image": {
+        "base": {
+          "format": "zip",
+          "image_sha256": "97e32d5360fb19f92e93240e4d740dba32e4322558480d428a2906d975aa95b0",
+          "image_size": 6094323712,
+          "sha256": "4e01d13a2dda2dfd8d56997e34ec2f68c5cca64c04f2b3f331412e9b7188be72",
+          "size": 1737264214,
+          "url": "https://files.seeedstudio.com/wiki/ReTerminal/RPiOS_Images/2024-03-14-Raspbian-reTerminal/2024-03-14-Raspbian-reTerminal-arm64.zip"
+        },
+        "kit": {
+          "format": "zip",
+          "sha256": "0113132c858d4ef2af389627f1a111698588c2c10271f0aa9fdc2f49dc6a2818",
+          "size": 38706803,
+          "url": "https://github.com/wiroon/BENTO_RPi_Installer/releases/download/kit-2.3.0-1/bento-kit-2.3.0-1.zip"
+        },
+        "label": "Seeed 2024-03-14 + BENTO",
+        "prepare": {
+          "cmdline_append": " systemd.run=/boot/firmware/bento/firstrun.sh systemd.run_success_action=reboot systemd.unit=kernel-command-line.target fbcon=rotate:1",
+          "cmdline_file": "cmdline.txt",
+          "fat_partition": 1,
+          "kit_dir": "bento",
+          "kit_entry": "firstrun.sh"
+        }
+      },
+      "media": "emmc",
+      "os_status": {
+        "linux": "not_released",
+        "macos": "released",
+        "windows": "not_released"
+      },
+      "placeholder": "reterminal",
+      "status": "released",
+      "steps": [
+        {
+          "id": "open_case",
+          "kind": "manual",
+          "placeholder": "feet"
+        },
+        {
+          "id": "remove_heatsink",
+          "kind": "manual",
+          "placeholder": "sink"
+        },
+        {
+          "id": "switch_down",
+          "kind": "manual",
+          "photo": {
+            "file": "photos/reterminal/switch_down.jpg",
+            "sha256": "8b0c53ed6aff46592a121dd68c9b54ec9e58f309f12b2722a39e0daa4c44a97d"
+          },
+          "placeholder": "sw"
+        },
+        {
+          "id": "plug_usb",
+          "kind": "wait_device",
+          "placeholder": "usb",
+          "timeout_s": 60
+        },
+        {
+          "action": "boot_and_bind",
+          "id": "boot_bind",
+          "kind": "action",
+          "placeholder": "usb"
+        },
+        {
+          "id": "confirm",
+          "kind": "confirm_write",
+          "placeholder": "usb"
+        },
+        {
+          "action": "write_verify",
+          "id": "write",
+          "kind": "action",
+          "placeholder": "usb"
+        },
+        {
+          "id": "restore",
+          "kind": "manual",
+          "placeholder": "close"
+        },
+        {
+          "id": "first_power",
+          "kind": "screen_check",
+          "placeholder": "first",
+          "rewrite_from": "switch_down",
+          "wait_s": 300,
+          "wait_s_measured": false
+        },
+        {
+          "closes_case": true,
+          "id": "close_case",
+          "kind": "manual",
+          "placeholder": "feet"
+        }
+      ]
+    },
+    {
+      "display": {
+        "kind": "tft_lcd",
+        "model": null
+      },
+      "flow": "removable_media",
+      "id": "rpi5-tft",
+      "image": {
+        "base": null,
+        "kit": null,
+        "label": "Raspberry Pi OS + BENTO",
+        "prepare": {
+          "cmdline_append": " systemd.run=/boot/firmware/bento/firstrun.sh systemd.run_success_action=reboot systemd.unit=kernel-command-line.target",
+          "cmdline_file": "cmdline.txt",
+          "fat_partition": 1,
+          "kit_dir": "bento",
+          "kit_entry": "firstrun.sh"
+        }
+      },
+      "media": "microsd",
+      "os_status": {
+        "linux": "not_released",
+        "macos": "not_released",
+        "windows": "not_released"
+      },
+      "placeholder": "pi5_tft",
+      "removable": {
+        "size_max": 550000000000,
+        "size_min": 16000000000
+      },
+      "status": "not_released",
+      "steps": [
+        {
+          "id": "insert_card",
+          "kind": "wait_device",
+          "placeholder": "card_in",
+          "timeout_s": 120
+        },
+        {
+          "id": "confirm",
+          "kind": "confirm_write",
+          "placeholder": "card_in"
+        },
+        {
+          "action": "write_verify",
+          "id": "write",
+          "kind": "action",
+          "placeholder": "card_in"
+        },
+        {
+          "id": "move_card",
+          "kind": "manual",
+          "placeholder": "card_move"
+        },
+        {
+          "id": "connect_display",
+          "kind": "manual",
+          "placeholder": "display"
+        },
+        {
+          "id": "first_power",
+          "kind": "screen_check",
+          "placeholder": "power_on",
+          "rewrite_from": "insert_card",
+          "wait_s": 300,
+          "wait_s_measured": false
+        }
+      ]
+    }
+  ],
+  "languages": {
+    "en": {
+      "file": "strings.en.json",
+      "sha256": "590a1cd8002451c8508441d04bc5aeab58f3e570878e2e8e37702736ddc698db"
+    },
+    "th": {
+      "file": "strings.th.json",
+      "sha256": "c02fb43e5add6e498fe457ff807c14cee31ff212f6e0bf63956d8cc2734e428c"
+    }
+  },
+  "schema": 1,
+  "serial": 6
+}
